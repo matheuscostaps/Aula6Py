@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Catálogo de Produtos</title>
+</head>
+<body>
+    <header>
+        <h1>📦 Nosso Catálogo de Produtos</h1>
+        <p>Clique no nome do produto para ver mais detalhes.</p>
+        <hr>
+    </header>
+
+    <main>
+        {% for p in produtos %}
+            <article>
+                <details>
+                    <summary>
+                        <strong>{{ p.nome }}</strong> — <mark>R$ {{ p.preco }}</mark>
+                    </summary>
+                    
+                    <ul>
+                        <li><b>Descrição:</b> <i>{{ p.descricao|default:"Produto sem descrição detalhada." }}</i></li>
+                        <li><b>Em estoque:</b> {{ p.quantidade_estoque }} unidades</li>
+                        <li><b>Cadastrado em:</b> <time>{{ p.data_criacao|date:"d/m/Y" }}</time></li>
+                    </ul>
+                </details>
+                <br>
+            </article>
+        {% empty %}
+            <p><i>Nenhum produto cadastrado no momento.</i></p>
+        {% endfor %}
+    </main>
+
+    <footer>
+        <hr>
+        <small>&copy; 2026 Sistema de Gerenciamento de Estoque</small>
+    </footer>
+</body>
+</html>
